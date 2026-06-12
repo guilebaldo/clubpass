@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClubPass - Acceso Global a los Mejores Clubes</title>
+    <style>
+        :root {
+            --bg-color: #0b0b0e;
+            --card-bg: #16161a;
+            --accent-color: #7000ff;
+            --accent-gradient: linear-gradient(135deg, #7000ff, #00f0ff);
+            --text-color: #ffffff;
+            --text-muted: #8f8f9d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cities-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+        }
+
+        .cities-badge strong {
+            color: #fff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        /* Seccion de Planes */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(112, 0, 255, 0.4);
+        }
+
+        .card.featured {
+            border: 2px solid var(--accent-color);
+        }
+
+        .card.featured::top {
+            content: "MÁS POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gradient);
+            padding: 0.25rem 1rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .features-list li {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #d1d1d6;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: #00f0ff;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .features-list li.disabled {
+            color: #48484a;
+            text-decoration: line-through;
+        }
+
+        .features-list li.disabled::before {
+            content: "✕";
+            color: #48484a;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* Seccion Wallet Cashless */
+        .wallet-section {
+            background: radial-gradient(circle at top left, #1c113a, var(--card-bg));
+            border-radius: 24px;
+            padding: 3rem;
+            border: 1px solid rgba(112, 0, 255, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .wallet-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .wallet-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .wallet-info p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .wallet-demo {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone-mockup {
+            background: #000;
+            width: 280px;
+            height: 500px;
+            border-radius: 36px;
+            border: 8px solid #2c2c2e;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .phone-screen-top {
+            text-align: center;
+        }
+
+        .phone-logo {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .qr-card {
+            background: #1c1c1e;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .qr-placeholder {
+            width: 140px;
+            height: 140px;
+            background: #fff;
+            margin: 0 auto 1rem auto;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Simulación de código QR con CSS */
+        .qr-box {
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, #000, #000 10px, #fff 10px, #fff 20px);
+            opacity: 0.8;
+        }
+
+        .wallet-balance {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .wallet-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .phone-btn {
+            background: var(--accent-gradient);
+            padding: 0.6rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .wallet-section { padding: 1.5rem; text-align: center; }
+            .phone-mockup { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ClubPass</div>
+        <div class="cities-badge">
+            Disponibles en: <strong>Puebla • NY • London • Paris</strong>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Tu pasaporte definitivo a la vida nocturna y el bienestar</h1>
+        <p>Una sola suscripción mensual para acceder a los mejores clubes musicales, de baile, deportivos y culturales del mundo. Sin filas, sin complicaciones.</p>
+    </section>
+
+    <main class="container">
+        
+        <h2>Elige tu forma de vivir la ciudad</h2>
+        
+        <div class="pricing-grid">
+            <div class="card">
+                <div class="plan-name">ClubPass Free</div>
+                <div class="plan-price">$0<span>/mes</span></div>
+                <ul class="features-list">
+                    <li>Acceso preferente (No Cover) en días seleccionados sin eventos especiales.</li>
+                    <li>Fast Pass: Sáltate la fila en clubes asociados cuando no haya cover general.</li>
+                    <li>Wallet Cashless vinculada para pagos rápidos por QR.</li>
+                    <li class="disabled">Accesos de fin de semana con cover incluido.</li>
+                    <li class="disabled">Clubes Deportivos y Gimnasios Premium.</li>
+                    <li class="disabled">Acceso internacional (Multi-ciudad).</li>
+                </ul>
+                <a href="#" class="btn">Empezar Gratis</a>
+            </div>
+
+            <div class="card">
+                <div class="plan-name">ClubPass Standard</div>
+                <div class="plan-price">$29<span>/mes</span></div>
+                <ul class="features-list">
+                    <li>Todos los beneficios de la versión Free.</li>
+                    <li><strong>1 acceso semanal</strong> a Clubes Deportivos / Fitness Premium.</li>
+                    <li><strong>1 acceso semanal</strong> en días de cover (Viernes/Sábado) a clubes musicales o de baile.</li>
+                    <li>Fila preferencial rápida en horas pico.</li>
+                    <li class="disabled">Acceso Total Ilimitado.</li>
+                    <li class="disabled">Beneficios VIP y cobertura global.</li>
+                </ul>
+                <a href="#" class="btn">Suscribirse</a>
+            </div>
+
+            <div class="card featured">
+                <div class="plan-name">ClubPass Premium</div>
+                <div class="plan-price">$79<span>/mes</span></div>
+                <ul class="features-list">
+                    <li><strong>Acceso Ilimitado</strong> a todos los clubes musicales y de baile de la red.</li>
+                    <li>Acceso total a Clubes Deportivos aliados (Gimnasios, albercas, canchas de pádel).</li>
+                    <li><strong>Acceso directo estricto (Cero Filas)</strong> en cualquier evento común.</li>
+                    <li>Preventa exclusiva para conciertos masivos en recintos asociados.</li>
+                    <li>Wallet con cashback del 5% en consumos dentro de los establecimientos.</li>
+                    <li class="disabled">Acceso a Zonas VIP / Backstage fijas.</li>
+                </ul>
+                <a href="#" class="btn btn-primary">Ir a Premium</a>
+            </div>
+
+            <div class="card">
+                <div class="plan-name">ClubPass VIP Global</div>
+                <div class="plan-price">$149<span>/mes</span></div>
+                <ul class="features-list">
+                    <li><strong>Pasaporte Internacional:</strong> Válido en Puebla, NY, London, Paris y más de 20 ciudades.</li>
+                    <li>Acceso directo sin filas + Entrada a Zonas VIP y Backstage.</li>
+                    <li>Pases ilimitados para invitados (2 por mes).</li>
+                    <li>Concierge personal 24/7 para reservas de mesas y eventos privados.</li>
+                    <li>Cashback del 10% en tu Wallet Digital.</li>
+                </ul>
+                <a href="#" class="btn">Hacerse VIP</a>
+            </div>
+        </div>
+
+        <h2>Olvídate de la billetera física</h2>
+        <div class="wallet-section">
+            <div class="wallet-info">
+                <h3>Wallet Digital Integrada</h3>
+                <p>ClubPass funciona exactamente como las pulseras cashless de tus festivales favoritos, pero directo en tu smartphone. Vincula de forma segura tu tarjeta bancaria y fondea tu cuenta en un par de clics.</p>
+                <p>Al llegar a la barra de un club musical, restaurante asociado o al check-in del club deportivo, solo muestra tu código QR dinámico. El pago es inmediato, seguro y sin contacto.</p>
+            </div>
+            
+            <div class="wallet-demo">
+                <div class="phone-mockup">
+                    <div class="phone-screen-top">
+                        <div class="phone-logo">CLUBPASS WALLET</div>
+                        <div class="qr-card">
+                            <div class="qr-placeholder">
+                                <div class="qr-box"></div>
+                            </div>
+                            <div class="wallet-label">Saldo Disponible</div>
+                            <div class="wallet-balance">$1,250.00 MXN</div>
+                        </div>
+                    </div>
+                    <div class="phone-btn">Fondeo Express (Visa/MC)</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ClubPass Technologies Inc. Cambiando la forma en que vives la noche y el día en Puebla, New York, London y París.</p>
+    </footer>
+
+</body>
+</html>
